@@ -845,19 +845,27 @@ figure,p,h1,h2,h3{margin:0}
 .course-paper { translate: calc(.5 * var(--dx, 0px)) calc(.5 * var(--dy, 0px)); }
 @media (prefers-reduced-motion: no-preference) {
   .entering .cover-art { animation: open-ink 150ms ease-out both; }
-  .entering .intro { animation: arrive 200ms 80ms ease-out backwards; }
-  .entering .flight { animation: arrive 250ms 150ms ease-out backwards; }
-  .entering .entry { animation: ink-in 150ms var(--arrival) ease-out backwards; }
+  .entering .intro, .entering .motto { animation: arrive 190ms 72ms ease-out backwards; }
+  .entering .flight { animation: arrive 210ms 138ms ease-out backwards; }
+  .entering .entry:not(.is-active) > * { animation: ink-in 150ms var(--arrival) ease-out backwards; }
   .entering .entry--projects { --arrival: 200ms; }
   .entering .entry--running { --arrival: 245ms; }
   .entering .entry--writing { --arrival: 290ms; }
   .entering .entry--about { --arrival: 335ms; }
-  .entering .entry.is-active { animation: none; }
-  .entering .campus, .entering .field-kit { animation: arrive 195ms 350ms ease-out backwards; }
+  .entering .terminal { animation: ink-in 155ms 372ms ease-out backwards; }
+  .entering .campus, .entering .medals { animation: arrive 165ms 405ms ease-out backwards; }
 }
 @keyframes open-ink { from { clip-path: polygon(0 0,80% 0,35% 100%,0 100%); } to { clip-path: polygon(0 0,100% 0,100% 100%,0 100%); } }
-@keyframes arrive { from { opacity: 0; translate: -.5rem .2rem; } }
-@keyframes ink-in { from { opacity: 0; } }
+@keyframes arrive {
+  from { clip-path: polygon(0 0,42% 0,22% 100%,0 100%); translate: -.55rem .24rem; }
+  68% { clip-path: polygon(0 0,100% 0,100% 100%,0 100%); translate: .08rem -.03rem; }
+  to { clip-path: polygon(0 0,100% 0,100% 100%,0 100%); translate: 0 0; }
+}
+@keyframes ink-in {
+  from { clip-path: polygon(0 0,66% 0,44% 100%,0 100%); translate: -.34rem .12rem; }
+  58% { clip-path: polygon(0 0,100% 0,100% 100%,0 100%); translate: .09rem 0; }
+  to { clip-path: polygon(0 0,100% 0,100% 100%,0 100%); translate: 0 0; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .phoenix, .course-paper { translate: none; transition: none; }

@@ -19,6 +19,7 @@ export function mountHero(cover: HTMLElement, navigateWithSlices: (path: string)
   let active: HTMLAnchorElement | null = null;
   let frame = 0;
   let introTimer: ReturnType<typeof setTimeout> | undefined;
+  let introObserver: MutationObserver | undefined;
 
   function showEntry(entry: HTMLAnchorElement | null) {
     if (active === entry) return;
@@ -105,17 +106,31 @@ export function mountHero(cover: HTMLElement, navigateWithSlices: (path: string)
   }, options);
   function endIntro() {
     clearTimeout(introTimer);
+    introObserver?.disconnect();
     cover.classList.remove('entering');
   }
-  if (!reduced.matches && ['', '#top', '#main'].includes(location.hash)) {
+  const introKey = 'nakitong-intro-v32';
+  function playIntro() {
+    introObserver?.disconnect();
+    if (reduced.matches || controller.signal.aborted) return;
     try {
-      if (!sessionStorage.getItem('nakitong-intro-v32')) {
-        sessionStorage.setItem('nakitong-intro-v32', '1');
-        cover.classList.add('entering');
-        introTimer = setTimeout(endIntro, 555);
-      }
-    } catch { /* Storage can be unavailable for a local file. */ }
+      if (sessionStorage.getItem(introKey)) return;
+      sessionStorage.setItem(introKey, '1');
+    } catch { return; }
+    cover.classList.add('entering');
+    introTimer = setTimeout(endIntro, 575);
   }
+  if (!reduced.matches) {
+    const slice = document.querySelector<HTMLElement>('.page-slice:not([hidden])');
+    if (slice) {
+      // Let the first entrance be visible when the user arrives through a route wipe.
+      introObserver = new MutationObserver(() => { if (slice.hidden) playIntro(); });
+      introObserver.observe(slice, { attributes: true, attributeFilter: ['hidden'] });
+    } else {
+      playIntro();
+    }
+  }
+  reduced.addEventListener('change', () => { if (reduced.matches) endIntro(); }, options);
   return () => {
     controller.abort();
     resetFlight();
