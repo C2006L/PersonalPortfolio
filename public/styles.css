@@ -836,13 +836,12 @@ figure,p,h1,h2,h3{margin:0}
   .medals { margin-block-start: .65rem; }
 }
 
-.phoenix, .course-paper {
-  transition: translate 350ms ease-out;
+.phoenix:not(.phoenix-echo) {
+  translate: calc(8px * var(--phoenix-x, 0)) calc(6px * var(--phoenix-y, 0));
+  rotate: calc(.5deg * var(--phoenix-x, 0));
 }
-.flight.tracking > * { transition-duration: 90ms; }
-.phoenix { translate: var(--dx, 0px) var(--dy, 0px); }
-.phoenix-echo { translate: calc(-2 * var(--dx, 0px)) calc(-2 * var(--dy, 0px)); }
-.course-paper { translate: calc(.5 * var(--dx, 0px)) calc(.5 * var(--dy, 0px)); }
+.phoenix-echo { translate: calc(-10px * var(--phoenix-x, 0)) calc(-8px * var(--phoenix-y, 0)); }
+.course-paper { translate: calc(2.5px * var(--phoenix-x, 0)) calc(2.5px * var(--phoenix-y, 0)); }
 @media (prefers-reduced-motion: no-preference) {
   .entering .cover-art { animation: open-ink 150ms ease-out both; }
   .entering .intro, .entering .motto { animation: arrive 190ms 72ms ease-out backwards; }
@@ -868,7 +867,7 @@ figure,p,h1,h2,h3{margin:0}
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .phoenix, .course-paper { translate: none; transition: none; }
+  .phoenix:not(.phoenix-echo), .phoenix-echo, .course-paper { translate: none; rotate: none; }
   .entry.is-active *, .entry.is-active::after,
   .entry.is-active .letter--reverse::before, .entry.is-active .letter--reverse::after { animation: none !important; }
   .masthead nav a, .masthead nav a span, .masthead nav a::after { transition: none; }

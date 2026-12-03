@@ -3,9 +3,7 @@ export function mountHero(cover: HTMLElement, navigateWithSlices: (path: string)
   const preview = cover.querySelector<HTMLElement>('.terminal-preview')!;
   const previewText = preview.querySelector<HTMLElement>('span')!;
   const output = cover.querySelector<HTMLElement>('.terminal-output')!;
-  const flight = cover.querySelector<HTMLElement>('.flight')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const parallax = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 721px) and (prefers-reduced-motion: no-preference)');
   const confirmations: Record<string, string> = {
     '/projects': 'Exploring personal projects...',
     '/running': 'Opening training archives...',
@@ -14,10 +12,10 @@ export function mountHero(cover: HTMLElement, navigateWithSlices: (path: string)
   };
   const controller = new AbortController();
   const options = { signal: controller.signal };
+  mountPhoenixParallax(cover, controller.signal);
   let hovered: HTMLAnchorElement | null = null;
   let selected: HTMLAnchorElement | null = null;
   let active: HTMLAnchorElement | null = null;
-  let frame = 0;
   let introTimer: ReturnType<typeof setTimeout> | undefined;
   let introObserver: MutationObserver | undefined;
 
@@ -55,33 +53,6 @@ export function mountHero(cover: HTMLElement, navigateWithSlices: (path: string)
     if (!controller.signal.aborted) updateEntry();
   }), options);
 
-  function resetFlight() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    flight.style.removeProperty('--dx');
-    flight.style.removeProperty('--dy');
-    flight.classList.remove('tracking');
-  }
-
-  let pointerX: number, pointerY: number;
-  function followPointer(event: PointerEvent) {
-    if (!parallax.matches || event.pointerType !== 'mouse') return;
-    pointerX = event.clientX;
-    pointerY = event.clientY;
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      const rect = cover.getBoundingClientRect();
-      const offset = (value: number, start: number, length: number) => Math.max(-5, Math.min(5, (value - start) / length * 10 - 5));
-      flight.classList.add('tracking');
-      flight.style.setProperty('--dx', offset(pointerX, rect.left, rect.width) + 'px');
-      flight.style.setProperty('--dy', offset(pointerY, rect.top, rect.height) + 'px');
-    });
-  }
-  cover.addEventListener('pointermove', followPointer, options);
-  cover.addEventListener('pointerleave', resetFlight, options);
-  parallax.addEventListener('change', resetFlight, options);
-
   async function navigate(event: MouseEvent) {
     const link = event.target instanceof Element ? event.target.closest('a') : null;
     if (!link || !confirmations[link.pathname] || event.defaultPrevented || event.button !== 0 ||
@@ -101,7 +72,6 @@ export function mountHero(cover: HTMLElement, navigateWithSlices: (path: string)
   }
   entries.addEventListener('click', navigate, options);
   window.addEventListener('blur', () => {
-    resetFlight();
     if (!selected) { hovered = null; showEntry(null); }
   }, options);
   function endIntro() {
@@ -133,7 +103,6 @@ export function mountHero(cover: HTMLElement, navigateWithSlices: (path: string)
   reduced.addEventListener('change', () => { if (reduced.matches) endIntro(); }, options);
   return () => {
     controller.abort();
-    resetFlight();
     endIntro();
   };
 }

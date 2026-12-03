@@ -1,5 +1,7 @@
 <script setup lang="ts">
 const navigateWithSlices = inject(sliceNavigationKey)!
+const route = useRoute()
+const projectSectionAttrs = computed(() => route.meta.navSection === 'projects' ? { 'aria-current': 'location' as const } : {})
 
 function navigate(event: MouseEvent) {
   const link = event.target instanceof Element ? event.target.closest('a') : null
@@ -20,7 +22,7 @@ function navigate(event: MouseEvent) {
         <span class="signature-hint" aria-hidden="true" lang="en">← BACK TO HOME</span>
       </NuxtLink>
       <nav aria-label="主导航" lang="en">
-        <NuxtLink to="/projects"><span>PROJECTS</span></NuxtLink>
+        <NuxtLink to="/projects" v-bind="projectSectionAttrs"><span>PROJECTS</span></NuxtLink>
         <NuxtLink to="/running"><span>RUNNING</span></NuxtLink>
         <NuxtLink to="/writing"><span>WRITING</span></NuxtLink>
         <NuxtLink to="/about"><span>ABOUT</span></NuxtLink>
