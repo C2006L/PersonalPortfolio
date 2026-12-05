@@ -9,6 +9,7 @@ const projects = [
     id: 'political-news',
     number: '02',
     title: '时政自习室',
+    detail: '/projects/political-news',
     category: 'POLITICAL NEWS',
     status: '公开阅读版',
     description: '面向考研政治、公考和申论面试的时政阅读工具。本机整理资料后发布静态阅读版，读者可按专题浏览、全文检索，并在浏览器内收藏文章。',
@@ -30,6 +31,7 @@ const projects = [
     id: 'free-music-player',
     number: '03',
     title: 'FreeMusicPlayer',
+    detail: '/projects/free-music-player',
     category: 'MUSIC PLAYER',
     status: '本地演示已验证',
     description: '全栈音乐播放器，支持多音源搜索、播放收藏、歌词与歌单导入。流式 AI 音乐助手可根据对话推荐曲目，让用户从助手界面直接进入播放。',
@@ -136,7 +138,7 @@ const imageRoot = '/images/projects/'
         <div class="project-copy">
           <p class="project-kicker"><span class="project-number">{{ project.number }}</span><span lang="en">{{ project.category }}</span></p>
           <h2 :id="project.id + '-title'" class="project-title" :lang="project.id === 'political-news' ? undefined : 'en'">
-            <ProjectRouteLink v-if="project.id === 'free-music-player'" class="feature-title-link" to="/projects/free-music-player">{{ project.title }} <span aria-hidden="true">↗</span></ProjectRouteLink>
+            <ProjectRouteLink v-if="project.detail" class="feature-title-link" :to="project.detail">{{ project.title }} <span aria-hidden="true">↗</span></ProjectRouteLink>
             <template v-else>{{ project.title }}</template>
           </h2>
           <p class="project-status">{{ project.status }}</p>
@@ -152,7 +154,10 @@ const imageRoot = '/images/projects/'
 
         <div class="project-media project-gallery" :class="'gallery-' + project.id">
           <figure v-for="image in project.images" :key="image.file" class="project-figure">
-            <img :src="imageRoot + image.file" :width="image.width" :height="image.height" :alt="image.caption" loading="lazy" decoding="async">
+            <ProjectRouteLink v-if="project.detail && project.id === 'political-news' && image === project.images[0]" class="feature-cover-link" :to="project.detail" aria-label="查看时政自习室项目详情">
+              <img :src="imageRoot + image.file" :width="image.width" :height="image.height" :alt="image.caption" loading="lazy" decoding="async">
+            </ProjectRouteLink>
+            <img v-else :src="imageRoot + image.file" :width="image.width" :height="image.height" :alt="image.caption" loading="lazy" decoding="async">
             <figcaption>{{ image.caption }}</figcaption>
           </figure>
         </div>
