@@ -1,4 +1,220 @@
 {
   "version": 1,
-  "years": []
+  "source": {
+    "label": "华为运动健康导出 · 运动记录表",
+    "firstDate": "2024-12-04",
+    "lastDate": "2026-12-04"
+  },
+  "years": [
+    {
+      "year": 2026,
+      "basis": "months",
+      "distanceM": 1807988,
+      "sessions": 181,
+      "months": [
+        {
+          "month": 1,
+          "distanceM": 347350,
+          "sessions": 30,
+          "basis": "activities"
+        },
+        {
+          "month": 2,
+          "distanceM": 112167,
+          "sessions": 9,
+          "basis": "activities"
+        },
+        {
+          "month": 3,
+          "distanceM": 289278,
+          "sessions": 25,
+          "basis": "activities"
+        },
+        {
+          "month": 4,
+          "distanceM": 152370,
+          "sessions": 23,
+          "basis": "activities"
+        },
+        {
+          "month": 5,
+          "distanceM": 286529,
+          "sessions": 29,
+          "basis": "activities"
+        },
+        {
+          "month": 6,
+          "distanceM": 192929,
+          "sessions": 20,
+          "basis": "activities"
+        },
+        {
+          "month": 7,
+          "distanceM": 58583,
+          "sessions": 6,
+          "basis": "activities"
+        },
+        {
+          "month": 8,
+          "distanceM": 18763,
+          "sessions": 4,
+          "basis": "activities"
+        },
+        {
+          "month": 9,
+          "distanceM": 4011,
+          "sessions": 1,
+          "basis": "activities"
+        },
+        {
+          "month": 10,
+          "distanceM": 127381,
+          "sessions": 11,
+          "basis": "activities"
+        },
+        {
+          "month": 11,
+          "distanceM": 194245,
+          "sessions": 21,
+          "basis": "activities"
+        },
+        {
+          "month": 12,
+          "distanceM": 24382,
+          "sessions": 2,
+          "basis": "activities"
+        }
+      ],
+      "activeDates": [
+        "2026-04-12",
+        "2026-04-25",
+        "2026-05-23",
+        "2026-06-19",
+        "2026-11-29"
+      ],
+      "featured": [
+        {
+          "date": "2026-11-29",
+          "type": "OTHER",
+          "distanceM": 16138,
+          "durationS": 3678
+        },
+        {
+          "date": "2026-04-12",
+          "type": "OTHER",
+          "distanceM": 21400,
+          "durationS": 4708
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "basis": "months",
+      "distanceM": 2822118,
+      "sessions": 394,
+      "months": [
+        {
+          "month": 1,
+          "distanceM": 113908,
+          "sessions": 12,
+          "basis": "activities"
+        },
+        {
+          "month": 2,
+          "distanceM": 31207,
+          "sessions": 3,
+          "basis": "activities"
+        },
+        {
+          "month": 3,
+          "distanceM": 111076,
+          "sessions": 19,
+          "basis": "activities"
+        },
+        {
+          "month": 4,
+          "distanceM": 95429,
+          "sessions": 25,
+          "basis": "activities"
+        },
+        {
+          "month": 5,
+          "distanceM": 174582,
+          "sessions": 25,
+          "basis": "activities"
+        },
+        {
+          "month": 6,
+          "distanceM": 177353,
+          "sessions": 29,
+          "basis": "activities"
+        },
+        {
+          "month": 7,
+          "distanceM": 180135,
+          "sessions": 21,
+          "basis": "activities"
+        },
+        {
+          "month": 8,
+          "distanceM": 317948,
+          "sessions": 38,
+          "basis": "activities"
+        },
+        {
+          "month": 9,
+          "distanceM": 444916,
+          "sessions": 69,
+          "basis": "activities"
+        },
+        {
+          "month": 10,
+          "distanceM": 402820,
+          "sessions": 52,
+          "basis": "activities"
+        },
+        {
+          "month": 11,
+          "distanceM": 431320,
+          "sessions": 67,
+          "basis": "activities"
+        },
+        {
+          "month": 12,
+          "distanceM": 341424,
+          "sessions": 34,
+          "basis": "activities"
+        }
+      ],
+      "activeDates": [
+        "2025-06-15",
+        "2025-09-20",
+        "2025-10-26"
+      ],
+      "featured": [
+        {
+          "date": "2025-10-26",
+          "type": "OTHER",
+          "distanceM": 21414,
+          "durationS": 5072
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "basis": "months",
+      "distanceM": 74809,
+      "sessions": 13,
+      "months": [
+        {
+          "month": 12,
+          "distanceM": 74809,
+          "sessions": 13,
+          "basis": "activities"
+        }
+      ],
+      "activeDates": [],
+      "featured": []
+    }
+  ]
 }

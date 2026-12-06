@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import TrainingPlan from '../../components/running/TrainingPlan.vue'
 import TrainingHistory from '../../components/running/TrainingHistory.vue'
+import RunningRaceArchive from '../../components/running/RunningRaceArchive.vue'
 import RunningKnowledgeOverview from '../../components/running/RunningKnowledgeOverview.vue'
 import { knowledgeRoot } from '../../data/running-knowledge/articles'
 import { runningTrainingData } from '../../data/running-training'
@@ -113,15 +114,12 @@ watch(() => route.hash, syncChapter, { flush: 'post' })
         <TrainingPlan :data="runningTrainingData" :today="trainingDate" />
       </section>
 
-      <section id="race-archive" class="chapter chapter--split" aria-labelledby="race-archive-title">
+      <section id="race-archive" class="chapter" aria-labelledby="race-archive-title">
         <header>
           <p class="chapter-label" lang="en"><span>05</span> RACE ARCHIVE</p>
           <h2 id="race-archive-title">比赛档案</h2>
         </header>
-        <div class="chapter-body">
-          <p>赛事资料整理后，将按场保留完赛成绩、照片、路线和赛后回顾。</p>
-          <p class="record-note">暂无已发布的赛事条目。</p>
-        </div>
+        <RunningRaceArchive />
       </section>
 
       <section id="training-notes" class="chapter chapter--split" aria-labelledby="training-notes-title">

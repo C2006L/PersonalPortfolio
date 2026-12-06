@@ -29,4 +29,19 @@ export interface PublicHistoryYear extends HistoryTotals {
 export interface PublicRunningHistory {
   version: 1
   years: PublicHistoryYear[]
+  source?: { label: string; firstDate: string; lastDate: string }
+}
+
+export type RunningStageId = 'start' | 'first-halves' | 'specialization' | 'interruption' | 'return'
+
+export interface RunningStage {
+  id: RunningStageId
+  number: string
+  period: string
+  title: string
+  dateRange: [from: string, through: string]
+  intro: string
+  training: string[]
+  closing: string
+  coverageNote?: string
 }

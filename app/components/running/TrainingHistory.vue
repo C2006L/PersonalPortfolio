@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import TrainingHistoryCalendar from './TrainingHistoryCalendar.vue'
+import RunningStages from './RunningStages.vue'
 import type { HistoryWorkoutType, PublicRunningHistory } from '../../types/running-history'
 import { mileageLabel } from '../../utils/running-training'
 
-const { data, status, refresh } = useFetch<PublicRunningHistory>('/running/history.json', {
-  key: 'running-history-public-v1',
-  server: false
+const { data, status, refresh } = await useFetch<PublicRunningHistory>('/running/history.json', {
+  key: 'running-history-public-v1'
 })
 const available = computed(() => data.value?.version === 1 && Array.isArray(data.value.years))
 const years = computed(() => available.value ? data.value?.years ?? [] : [])
@@ -37,14 +37,19 @@ watch(year, value => {
 function formatClock(seconds: number) {
   const rounded = Math.round(seconds)
   const minutes = Math.floor(rounded / 60)
-  return `${minutes}:${String(rounded % 60).padStart(2, '0')}`
+  const tail = String(rounded % 60).padStart(2, '0')
+  return minutes < 60
+    ? `${minutes}:${tail}`
+    : `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}:${tail}`
 }
 </script>
 
 <template>
+  <RunningStages :years="years" />
   <div class="training-history">
     <div class="history-context">
-      <p>早期以年度、月份汇总为主，较完整的时期按活动记录。这里展示已公开的统计与精选训练。</p>
+      <p v-if="data?.source">{{ data.source.label }}。统计仅包含跑步，覆盖 {{ data.source.firstDate }} 至 {{ data.source.lastDate }}。日历标出已列入档案的赛事日。</p>
+      <p v-else>这里展示已公开的年度、月度汇总与精选训练。</p>
       <label class="history-select" for="history-year"><span>训练年份</span>
         <select id="history-year" v-model.number="yearNumber" :disabled="!years.length">
           <option v-if="!years.length" :value="undefined">暂无已发布年份</option>
@@ -88,7 +93,7 @@ function formatClock(seconds: number) {
           </li>
         </ol>
         <p class="history-muted" aria-live="polite">
-          <template v-if="monthSummary">{{ selectedMonth }} 月 · {{ mileageLabel(monthSummary.distanceM / 1000) }} km · {{ monthSummary.basis === 'summary' ? '月度汇总' : '公开单次记录合计' }}</template>
+          <template v-if="monthSummary">{{ selectedMonth }} 月 · {{ mileageLabel(monthSummary.distanceM / 1000) }} km · {{ monthSummary.basis === 'summary' ? '月度汇总' : '跑步活动汇总' }}</template>
           <template v-else-if="year">{{ selectedMonth }} 月缺少月度记录。</template>
           <template v-else>暂无可展示的月度跑量。</template>
         </p>
@@ -104,7 +109,7 @@ function formatClock(seconds: number) {
             </select>
           </label>
           <TrainingHistoryCalendar :year="year.year" :month="selectedMonth" :active-dates="year.activeDates" />
-          <p class="history-muted">红底标出有公开单次记录的日期。空白日期的训练情况未知。</p>
+          <p class="history-muted">红底标出已公开的活动日期。月度总量包含其余跑步，空白日期不代表休息。</p>
         </template>
         <p v-else class="history-muted empty-panel">日期记录发布后可按月查看。</p>
       </section>
@@ -120,7 +125,7 @@ function formatClock(seconds: number) {
           <li v-for="month in historyMonths" :key="month.month">
             <time :datetime="`${year.year}-${String(month.month).padStart(2, '0')}`">{{ String(month.month).padStart(2, '0') }} 月</time>
             <div>
-              <b>{{ month.basis === 'summary' ? '月度汇总' : '公开活动汇集' }}</b>
+              <b>{{ month.basis === 'summary' ? '月度汇总' : '跑步活动汇总' }}</b>
               <p>{{ mileageLabel(month.distanceM / 1000) }} km<span v-if="month.sessions !== null"> · {{ month.sessions }} 次</span></p>
             </div>
           </li>
@@ -131,6 +136,7 @@ function formatClock(seconds: number) {
       <section class="history-panel" aria-labelledby="history-featured-title">
         <p class="history-kicker" lang="en">02.5 / SELECTED RUNS</p>
         <h3 id="history-featured-title">精选单次训练</h3>
+        <p v-if="year?.featured.length && data?.source" class="history-muted">用时与配速采用设备记录。</p>
         <div v-if="year?.featured.length" class="history-featured">
           <details v-for="(activity, index) in year.featured" :key="`${activity.date}-${index}`">
             <summary>
