@@ -138,6 +138,36 @@ export const knowledgeSources = {
     credit: 'Roberts 等 · 2019 · PMID 31246714',
     url: 'https://pubmed.ncbi.nlm.nih.gov/31246714/',
     kind: '原始研究'
+  },
+  'suzuki-marathon': {
+    title: 'マラソンは「骨格」で走りなさい',
+    credit: '铃木清和 · SB Creative · 2014 · ISBN 9784797375893',
+    url: 'https://www.hanmoto.com/bd/isbn/9784797375893',
+    kind: '书目与目录'
+  },
+  'suzuki-form-videos': {
+    title: '《骨格ランニング》配套视频',
+    credit: '铃木清和 · 讲谈社 Editorial',
+    url: 'https://kodansha-beck.co.jp/mov/kokkaku/',
+    kind: '官方训练说明'
+  },
+  'stride-economy-study': {
+    title: 'Self-optimization of Stride Length Among Experienced and Inexperienced Runners',
+    credit: 'Hunter 等 · 2017 · International Journal of Exercise Science · PMID 28515840',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/28515840/',
+    kind: '原始研究'
+  },
+  'breathing-switch-study': {
+    title: 'The switching point from nasal to oronasal breathing',
+    credit: 'Niinimaa 等 · 1980 · Respiratory Physiology · PMID 7444224',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/7444224/',
+    kind: '原始研究'
+  },
+  'nasal-cycling-trial': {
+    title: 'Restricted nasal-only breathing during self-selected low intensity training does not affect training intensity distribution',
+    credit: 'Rappelt 等 · 2023 · Frontiers in Physiology',
+    url: 'https://doi.org/10.3389/fphys.2023.1134778',
+    kind: '原始研究'
   }
 } satisfies Record<SourceId, KnowledgeSource>
 

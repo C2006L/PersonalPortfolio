@@ -1,6 +1,8 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
+  runtimeConfig: { public: { notesSiteUrl: '' } },
+  routeRules: { '/writing': { redirect: { to: '/notes', statusCode: 301 } } },
   app: { head: {
     title: 'NakiTong · The Long Run',
     htmlAttrs: { lang: 'zh-CN' },

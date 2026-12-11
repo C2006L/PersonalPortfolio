@@ -196,7 +196,7 @@ const related = computed(() => props.article.related.flatMap(slug => {
           <section id="insights" class="knowledge-section">
             <p class="knowledge-kicker" lang="en"><b>07</b> PERSONAL INSIGHTS</p>
             <h2 class="knowledge-heading">个人实践</h2>
-            <p>在训练计划里标明课次目的，并在训练笔记里记录实际体感与调整理由。</p>
+            <p>{{ article.personalNote ?? '在训练计划里标明课次目的，并在训练笔记里记录实际体感与调整理由。' }}</p>
             <div class="insight-links">
               <NuxtLink class="knowledge-link" to="/running#training-notes">训练笔记 ↗</NuxtLink>
               <NuxtLink class="knowledge-link" :to="topicPath">← 返回专题</NuxtLink>

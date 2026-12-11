@@ -8,6 +8,9 @@ import { fileURLToPath } from 'node:url'
 import { readActivitiesCsv } from './csv.mts'
 import { makeActivity, makeSummary } from './model.mts'
 import { createHistoryStore, openHistory } from './store.mts'
+import type { PublicRunningHistory } from '../../app/types/running-history.ts'
+import type { ActualWorkout } from '../../app/types/running-training.ts'
+import { mergeGarminHistory } from '../../app/utils/running-history.ts'
 
 const activity = (date = '2024-02-29', extra: Record<string, string> = {}) =>
   makeActivity({ date, distance_m: '8600', duration_s: '2700', type: 'E', ...extra }, 'manual')
@@ -104,6 +107,39 @@ test('keeps private fields, raw IDs and unapproved records out of the public sna
     assert.deepEqual(db.snapshot().years[0].featured, [])
     assert.equal(db.snapshot().years[0].distanceM, 9400)
   } finally { db.close() }
+})
+
+test('supplements the exported totals once per verified Garmin run after the cutoff', () => {
+  const snapshot: PublicRunningHistory = {
+    version: 1,
+    source: { label: 'Keep', firstDate: '2026-12-01', lastDate: '2026-12-04' },
+    years: [{
+      year: 2026, basis: 'months', distanceM: 24_382, sessions: 2,
+      months: [{ month: 12, basis: 'activities', distanceM: 24_382, sessions: 2 }],
+      activeDates: [], featured: [],
+      dailyRuns: [{ date: '2026-12-04', distanceM: 15_001.25, sessions: 1 }]
+    }]
+  }
+  const confirmed: ActualWorkout = {
+    id: 'garmin-a', date: '2026-12-06', title: '跑步', distance: 10.22,
+    source: 'GARMIN', verificationStatus: 'VERIFIED'
+  }
+  const workouts: ActualWorkout[] = [
+    confirmed, { ...confirmed },
+    { ...confirmed, id: 'garmin-overlap', date: '2026-12-04' },
+    { ...confirmed, id: 'garmin-unverified', verificationStatus: 'UNVERIFIED' }
+  ]
+  const { years: [year], garminRuns } = mergeGarminHistory(snapshot, workouts)
+  assert.deepEqual(garminRuns, [confirmed])
+  assert.equal(year.distanceM, 34_602)
+  assert.equal(year.sessions, 3)
+  assert.deepEqual(year.months, [{ month: 12, basis: 'activities', distanceM: 34_602, sessions: 3 }])
+  assert.deepEqual(year.dailyRuns?.at(-1), { date: '2026-12-06', distanceM: 10_220, sessions: 1 })
+  assert.equal(snapshot.years[0].distanceM, 24_382)
+  assert.equal(snapshot.years[0].dailyRuns?.length, 1)
+
+  const refreshed = { ...snapshot, source: { ...snapshot.source!, lastDate: '2026-12-06' }, years: [year] }
+  assert.deepEqual(mergeGarminHistory(refreshed, workouts), { years: [year], garminRuns: [] })
 })
 
 test('persists data outside the workspace and rejects a database inside it', () => {

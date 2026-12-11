@@ -1,5 +1,4 @@
-import { randomUUID } from 'node:crypto'
-import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { readActivitiesCsv } from './csv.mts'
 import { makeActivity, makeSummary } from './model.mts'
@@ -14,7 +13,7 @@ NakiTong 训练历史 · 本机工具（Node.js 24）
   import-csv <文件>
   list
   visibility <活动 ID 或汇总期间> <private|stats|featured>
-  export [--write-public]
+  export
 
 可用 --db <仓库外的数据库文件> 指定库。默认是 ~/.nakitong-private/training-history.sqlite。
 新活动、导入活动和汇总默认私有；export 默认只在终端预览。
@@ -36,6 +35,7 @@ function run() {
     console.log(help.trim())
     return
   }
+  if (values['write-public']) throw new Error('public/running/history.json 是封存的历史基线。请用 export 预览，Garmin 数据由独立同步工具发布。')
   const inputs = {
     date: values.date, period: values.period, distance_m: values['distance-m'], duration_s: values['duration-s'],
     sessions: values.sessions, type: values.type, source: values.source, external_id: values['external-id'],
@@ -46,8 +46,7 @@ function run() {
   if (!accepted.includes(command) || extra.length
     || (command === 'import-csv' && (!id || visibility))
     || (command === 'visibility' && (!id || !visibility))
-    || (command !== 'import-csv' && command !== 'visibility' && id)
-    || (values['write-public'] && command !== 'export')) throw new Error('参数无效。用 --help 查看命令。')
+    || (command !== 'import-csv' && command !== 'visibility' && id)) throw new Error('参数无效。用 --help 查看命令。')
   const db = openHistory(values.db)
   try {
     if (command === 'add-activity') {
@@ -64,20 +63,7 @@ function run() {
       db.setVisibility(id, visibility as Visibility)
       console.log('已更新数据库中的公开范围。')
     } else {
-      const data = JSON.stringify(db.snapshot(), null, 2) + '\n'
-      if (!values['write-public']) {
-        process.stdout.write(data)
-        return
-      }
-      const output = new URL('../../public/running/history.json', import.meta.url)
-      const temporary = new URL(`../../.history-export-${randomUUID()}.tmp`, import.meta.url)
-      try {
-        writeFileSync(temporary, data, { flag: 'wx' })
-        renameSync(temporary, output)
-      } finally {
-        rmSync(temporary, { force: true })
-      }
-      console.log('已更新 public/running/history.json。')
+      process.stdout.write(JSON.stringify(db.snapshot(), null, 2) + '\n')
     }
   } finally {
     db.close()

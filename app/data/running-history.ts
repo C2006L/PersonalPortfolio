@@ -13,7 +13,10 @@ export const runningStages: RunningStage[] = [
     id: 'first-halves', number: '02', period: '2025', title: '半马入门',
     dateRange: ['2025-01', '2025-12'],
     intro: '上半年跑了学校运动会和高校百英里济南站。九月在那香海第一次跑半马，随后参加临沂半马。',
-    training: ['开始对照训练记录和比赛成绩，试着理解平时怎么跑、赛场上就能怎么跑。'],
+    training: [
+      '开始对照训练记录和比赛成绩，试着理解平时怎么跑、赛场上就能怎么跑。',
+      '从 2025 年到 2026 年 4 月，我一直想学细胞分裂跑，想用慢跑积累跑量，也想试试只用鼻子呼吸来控制速度。'
+    ],
     closing: '开始关心成绩是怎么跑出来的。'
   },
   {
@@ -28,7 +31,7 @@ export const runningStages: RunningStage[] = [
     id: 'interruption', number: '04', period: '2026 夏', title: '训练中断',
     dateRange: ['2026-07', '2026-09'],
     intro: '挂科和补课挤占了时间，学习与生活没有平衡好，一度也不想跑了。那几个月主要做其他运动。',
-    training: ['华为导出中，七月至九月的跑步次数逐月减少。图表只统计跑步这一类活动。'],
+    training: ['Keep 的跑步记录里，七月至九月的跑步次数逐月减少。'],
     closing: '这三个月也留在档案里。'
   },
   {
@@ -37,6 +40,6 @@ export const runningStages: RunningStage[] = [
     intro: '为了高校百英里全国总决赛重新恢复跑步。11 月 29 日跑完了总决赛这一棒。',
     training: ['重新积累跑步记录，在赛场上找回参赛节奏。'],
     closing: '这次最重要的是重新站上赛场。',
-    coverageNote: '统计从 11 月起，截至导出中最后一条跑步记录 12 月 4 日。'
+    coverageNote: '本阶段采用训练统计中 11–12 月的跑步记录。'
   }
 ]

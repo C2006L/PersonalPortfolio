@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "after": "2026-12-04",
+  "activities": [
+    {
+      "id": "garmin-2026-12-06",
+      "date": "2026-12-06",
+      "distanceM": 10223,
+      "durationS": 2883
+    },
+    {
+      "id": "garmin-2026-12-07",
+      "date": "2026-12-07",
+      "distanceM": 10103,
+      "durationS": 3299
+    },
+    {
+      "id": "garmin-2026-12-08",
+      "date": "2026-12-08",
+      "distanceM": 10051,
+      "durationS": 3252
+    },
+    {
+      "id": "garmin-2026-12-10",
+      "date": "2026-12-10",
+      "distanceM": 14330,
+      "durationS": 4103
+    },
+    {
+      "id": "garmin-008e5ea6-8d01-480e-91d2-9fe25e53f108",
+      "date": "2026-12-11",
+      "distanceM": 10173,
+      "durationS": 3466
+    }
+  ]
+}

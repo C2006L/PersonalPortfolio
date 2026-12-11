@@ -18,11 +18,18 @@ export interface PublicHistoryWorkout {
   durationS: number
 }
 
+export interface PublicHistoryDay {
+  date: string
+  distanceM: number
+  sessions: number
+}
+
 export interface PublicHistoryYear extends HistoryTotals {
   year: number
   basis: 'summary' | 'months'
   months: PublicHistoryMonth[]
   activeDates: string[]
+  dailyRuns?: PublicHistoryDay[]
   featured: PublicHistoryWorkout[]
 }
 
@@ -30,6 +37,19 @@ export interface PublicRunningHistory {
   version: 1
   years: PublicHistoryYear[]
   source?: { label: string; firstDate: string; lastDate: string }
+}
+
+export interface PublicGarminRun {
+  id: string
+  date: string
+  distanceM: number
+  durationS: number
+}
+
+export interface PublicGarminSnapshot {
+  version: 1
+  after: string
+  activities: PublicGarminRun[]
 }
 
 export type RunningStageId = 'start' | 'first-halves' | 'specialization' | 'interruption' | 'return'

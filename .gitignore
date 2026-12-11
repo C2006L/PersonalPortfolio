@@ -1,4 +1,15 @@
 node_modules/
 .nuxt/
 .output/
+/dist/
+.wrangler/
 *.log
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.nakitong-private/
+*.sqlite*
+*.db
+*.db-shm
+*.db-wal

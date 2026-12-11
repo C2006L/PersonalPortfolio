@@ -3,6 +3,7 @@ const navigateWithSlices = inject(sliceNavigationKey)!
 const route = useRoute()
 const projectSectionAttrs = computed(() => route.meta.navSection === 'projects' ? { 'aria-current': 'location' as const } : {})
 const runningSectionAttrs = computed(() => route.meta.navSection === 'running' ? { 'aria-current': 'location' as const } : {})
+const notesSectionAttrs = computed(() => route.meta.navSection === 'notes' ? { 'aria-current': 'location' as const } : {})
 
 function navigate(event: MouseEvent) {
   const link = event.target instanceof Element ? event.target.closest('a') : null
@@ -25,7 +26,7 @@ function navigate(event: MouseEvent) {
       <nav aria-label="主导航" lang="en">
         <NuxtLink to="/projects" v-bind="projectSectionAttrs"><span>PROJECTS</span></NuxtLink>
         <NuxtLink to="/running" v-bind="runningSectionAttrs"><span>RUNNING</span></NuxtLink>
-        <NuxtLink to="/writing"><span>WRITING</span></NuxtLink>
+        <NuxtLink to="/notes" v-bind="notesSectionAttrs"><span>NOTES</span></NuxtLink>
         <NuxtLink to="/about"><span>ABOUT</span></NuxtLink>
       </nav>
     </div>

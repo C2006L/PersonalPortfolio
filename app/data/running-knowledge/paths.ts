@@ -47,8 +47,12 @@ export const knowledgeCategories: { title: string; english: string; topics: stri
   },
   {
     title: '力量训练与跑步技术', english: 'STRENGTH & TECHNIQUE',
-    topics: '阅读力量干预的研究证据，了解如何在短段训练中观察动作。',
-    links: [{ slug: 'strength-technique', label: '力量、动作与经济性' }, { slug: 'r-running', label: 'R 重复跑' }]
+    topics: '阅读力量干预的研究证据，也可以从铃木清和的示范里观察跑姿和节奏。',
+    links: [
+      { slug: 'strength-technique', label: '力量、动作与经济性' },
+      { slug: 'r-running', label: 'R 重复跑' },
+      { slug: 'suzuki-running', label: '细胞分裂跑与骨骼跑法' }
+    ]
   },
   {
     title: '恢复、营养与伤病预防', english: 'RECOVERY & FUELING',

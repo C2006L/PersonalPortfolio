@@ -39,7 +39,7 @@ function stagePeriod(stage: RunningStage) {
         <div v-show="selected === stage.id" :id="'stage-panel-' + stage.id" class="stage-panel">
           <header>
             <p class="stage-period">{{ stage.id === 'start' ? '2021 — 2024' : stagePeriod(stage) }}</p>
-            <h3>{{ stage.title }}</h3>
+            <h4>{{ stage.title }}</h4>
             <p v-if="totals[stage.id]" class="stage-total">
               <span class="stage-distance">{{ totals[stage.id]?.distance }} <small>KM</small></span>
               <span>已记录跑量<span v-if="totals[stage.id]?.sessions != null"> · {{ totals[stage.id]?.sessions }} 次</span></span>
@@ -78,7 +78,7 @@ function stagePeriod(stage: RunningStage) {
 .stage-time { font-size: .85rem; }
 .stage-button strong { grid-column: 2; font-size: clamp(.94rem, 1.3vw, 1.1rem); }
 .stage-panel { grid-row: 2; grid-column: 2 / -1; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.75fr); gap: 1rem clamp(1rem, 3vw, 2.5rem); padding: clamp(1rem, 2.5vw, 1.9rem); border-top: 3px solid var(--running-red); background: #ede3d3; }
-.stage-panel h3 { margin-top: .25rem; font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.2; }
+.stage-panel h4 { margin-top: .25rem; font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.2; }
 .stage-story { min-width: 0; font-size: .95rem; line-height: 1.7; }
 .stage-total { display: grid; gap: .15rem; margin-top: .65rem; color: var(--running-muted); font-size: .85rem; }
 .stage-distance { color: var(--running-ink); font: 700 clamp(1.9rem, 4vw, 3rem)/1 var(--running-display); }

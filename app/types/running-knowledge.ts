@@ -1,5 +1,5 @@
 export type DanielsSlug = 'vdot' | 'e-running' | 'm-running' | 't-running' | 'i-running' | 'r-running'
-export type TrainingTopicSlug = 'long-run' | 'training-cycle' | 'strength-technique' | 'recovery-fueling' | 'half-marathon'
+export type TrainingTopicSlug = 'long-run' | 'training-cycle' | 'strength-technique' | 'recovery-fueling' | 'half-marathon' | 'suzuki-running'
 export type KnowledgeSlug = DanielsSlug | TrainingTopicSlug
 export type SourceId =
   | 'daniels' | 'advanced' | 'lore' | 'physiology'
@@ -7,6 +7,7 @@ export type SourceId =
   | 'threshold-example' | 'interval-guide' | 'repetition-guide'
   | 'critical-speed' | 'lactate-oxidation' | 'interval-study' | 'economy-study'
   | 'daniels-sample' | 'strength-trial' | 'taper-trial' | 'distance-injury-cohort' | 'carbohydrate-trial' | 'sleep-experiment'
+  | 'suzuki-marathon' | 'suzuki-form-videos' | 'stride-economy-study' | 'breathing-switch-study' | 'nasal-cycling-trial'
 
 export interface KnowledgeSource {
   title: string
@@ -44,6 +45,7 @@ export interface KnowledgeArticle {
   practice: { steps: string[], mistake: string, boundary: string }
   reading: KnowledgeCitation[]
   related: KnowledgeSlug[]
+  personalNote?: string
 }
 
 export interface KnowledgeLink {
