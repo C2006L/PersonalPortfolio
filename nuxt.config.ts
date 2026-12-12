@@ -1,7 +1,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
-  runtimeConfig: { public: { notesSiteUrl: '' } },
+  runtimeConfig: { public: { notesSiteUrl: '', walineServerUrl: '' } },
   routeRules: { '/writing': { redirect: { to: '/notes', statusCode: 301 } } },
   hooks: {
     'nitro:config'(config) {

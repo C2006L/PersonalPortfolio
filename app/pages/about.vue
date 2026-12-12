@@ -7,6 +7,8 @@ const interests = [
   { zh: ['Vibe Coding', '喜欢借助 AI，把脑海中的想法变成实际的小项目。'], en: ['Vibe Coding', 'I use AI to turn ideas into small, working projects.'] }
 ]
 
+const walineServerUrl = useRuntimeConfig().public.walineServerUrl.trim()
+
 useSeoMeta({
   title: '关于我 About Me · NakiTong',
   description: '认识 NakiTong，山东大学软件学院 2024 级本科生。这里有我的兴趣、社交账号和个人站点介绍。'
@@ -80,6 +82,11 @@ useSeoMeta({
             </p>
           </div>
         </div>
+      </section>
+
+      <section v-if="walineServerUrl" id="guestbook" class="about-section" aria-labelledby="about-guestbook">
+        <h2 id="about-guestbook">留言板 <span lang="en">Guestbook</span></h2>
+        <AboutGuestbook :server-url="walineServerUrl" />
       </section>
     </div>
   </div>
@@ -219,7 +226,7 @@ useSeoMeta({
   }
 
   .about-intro .about-columns,
-  .about-section:last-child .about-columns {
+  .about-section[aria-labelledby="about-site"] .about-columns {
     row-gap: 1.1rem;
   }
 
