@@ -374,6 +374,21 @@ const imageRoot = '/images/projects/'
 .gallery-free-music-player .project-figure:first-child { grid-column: 1 / -1; }
 .gallery-naki-legend { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
 .gallery-detour { grid-template-columns: minmax(0, 1fr); }
+.detour-project { display: block; }
+.detour-project .project-copy {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem 1.25rem;
+}
+.detour-project .project-kicker,
+.detour-project .project-title,
+.detour-project .project-status,
+.detour-project .project-description,
+.detour-project .project-links { margin: 0; }
+.detour-project .project-description { max-width: none; line-height: 1.55; }
+.detour-project .project-media { margin-top: 1rem; }
+.gallery-detour { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .edition-footer {
   display: flex;
@@ -392,6 +407,12 @@ const imageRoot = '/images/projects/'
   .edition-title h1 { font-size: clamp(3.3rem, 9.3vw, 5.5rem); }
   .project { grid-template-columns: minmax(0, 1fr); }
   .project-description { max-width: 48ch; }
+  .detour-project .project-copy { grid-template-columns: auto auto minmax(0, 1fr); }
+  .detour-project .project-kicker { grid-column: 1; }
+  .detour-project .project-title { grid-column: 2; }
+  .detour-project .project-status { grid-column: 3; }
+  .detour-project .project-description { grid-column: 1 / -1; }
+  .detour-project .project-links { grid-column: 1 / -1; }
 }
 
 @media (max-width: 34rem) {
@@ -405,5 +426,12 @@ const imageRoot = '/images/projects/'
   .gallery-political-news { grid-template-columns: minmax(0, 73fr) minmax(0, 27fr); }
   .gallery-free-music-player { grid-template-columns: minmax(0, 1fr); }
   .gallery-naki-legend { grid-template-columns: minmax(0, 1fr); }
+  .detour-project .project-copy { grid-template-columns: auto 1fr; gap: .55rem .8rem; }
+  .detour-project .project-kicker { grid-column: 1 / -1; }
+  .detour-project .project-title { grid-column: 1; }
+  .detour-project .project-status { grid-column: 2; }
+  .detour-project .project-description,
+  .detour-project .project-links { grid-column: 1 / -1; }
+  .gallery-detour { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
