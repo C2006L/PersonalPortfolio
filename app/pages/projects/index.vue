@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useSeoMeta({
   title: 'Selected Works · NakiTong',
-  description: 'NakiTong 的四个项目作品：RunWise、时政自习室、FreeMusicPlayer 和 Naki Legend。'
+  description: 'NakiTong 的项目作品：RunWise、时政自习室、FreeMusicPlayer、Naki Legend 和 DETOUR。'
 })
 
 const projects = [
@@ -164,6 +164,31 @@ const imageRoot = '/images/projects/'
         </div>
       </article>
 
+      <article id="detour" class="project project-entry detour-project" aria-labelledby="detour-title">
+        <div class="project-copy">
+          <p class="project-kicker"><span lang="en">GAME JAM ENTRY</span></p>
+          <h2 id="detour-title" class="project-title" lang="en">DETOUR</h2>
+          <p class="project-status">V1.0 · 造化大赛 PC 网页参赛版</p>
+          <p class="project-description">建塔防守，规划改道，在怪物抵达终点前守住路线。参赛包解压后打开根目录的 index.html 即可游玩。</p>
+          <ul class="project-links" aria-label="DETOUR 项目链接">
+            <li><a href="https://github.com/C2006L/-DETOU">GitHub <span aria-hidden="true">↗</span></a></li>
+            <li><a href="/images/projects/detour/DETOUR_V1.0_Zaohua_PC_Web.zip" download>下载 PC 网页包 <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="project-media project-gallery gallery-detour">
+          <figure class="project-figure">
+            <img src="/images/projects/detour/cover.png" width="1920" height="1080" alt="DETOUR V1.0 游戏横版封面" loading="lazy" decoding="async">
+            <figcaption>DETOUR V1.0 · 造化大赛参赛版</figcaption>
+          </figure>
+          <figure class="project-figure">
+            <video controls preload="metadata" playsinline aria-label="DETOUR 实机演示">
+              <source src="/images/projects/detour/demo.mp4" type="video/mp4">
+            </video>
+            <figcaption>43 秒实机演示</figcaption>
+          </figure>
+        </div>
+      </article>
+
       <footer class="edition-footer">
         <p lang="en">NakiTong<span>.</span></p>
         <p lang="en">END OF SELECTED WORKS</p>
@@ -317,6 +342,14 @@ const imageRoot = '/images/projects/'
 
 .project-media,
 .project-figure { min-width: 0; }
+.project-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #111;
+  object-fit: contain;
+}
 
 .project-figure img {
   display: block;
@@ -340,6 +373,7 @@ const imageRoot = '/images/projects/'
 .gallery-free-music-player { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .gallery-free-music-player .project-figure:first-child { grid-column: 1 / -1; }
 .gallery-naki-legend { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
+.gallery-detour { grid-template-columns: minmax(0, 1fr); }
 
 .edition-footer {
   display: flex;
