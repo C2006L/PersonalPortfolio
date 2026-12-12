@@ -3,6 +3,12 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   runtimeConfig: { public: { notesSiteUrl: '' } },
   routeRules: { '/writing': { redirect: { to: '/notes', statusCode: 301 } } },
+  hooks: {
+    'nitro:config'(config) {
+      // Wrangler publishes generated HTML and assets directly on Cloudflare.
+      if (config.static && !config.preset) config.preset = 'static'
+    }
+  },
   app: { head: {
     title: 'NakiTong · The Long Run',
     htmlAttrs: { lang: 'zh-CN' },
