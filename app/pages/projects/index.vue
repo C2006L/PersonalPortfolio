@@ -54,14 +54,15 @@ const projects = [
     title: 'Naki Legend',
     category: '2D PIXEL ADVENTURE',
     status: 'v0.46.0 预发布试玩版',
-    description: '以七座岛屿为舞台的 2D 像素冒险游戏，包含 21 位主首领、弹幕战斗和剧情选择。试玩版支持通过独立存档重玩章节。',
+    description: '从第一座岛一路探索到王都终章，在七座岛屿上调查线索、挑战 21 位主首领，并在弹幕战斗间作出剧情抉择。试玩版可以回到最终抉择前，也可以用独立存档重玩当前章节或开启新旅程。已解锁的结局会保留。',
     stack: [
-      ['引擎与开发', 'Unity 2022.3 · C#'],
+      ['引擎与开发', 'Unity 2022.3.62f3 · C#'],
       ['试玩平台', 'Windows x64']
     ],
     links: [
       { label: '试玩发布页', url: 'https://github.com/C2006L/NakiLegend/releases/tag/v0.46.0' },
       { label: '下载 Windows 试玩版', url: 'https://github.com/C2006L/NakiLegend/releases/download/v0.46.0/NakiLegend-v0.46.0-Windows-x64.zip' },
+      { label: '操作与更新说明', url: 'https://github.com/C2006L/NakiLegend/blob/2f008aee/Docs/PLAY_GUIDE_V18.md' },
       { label: 'GitHub', url: 'https://github.com/C2006L/NakiLegend' }
     ],
     images: [
