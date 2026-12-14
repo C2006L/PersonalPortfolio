@@ -109,6 +109,16 @@
   aspect-ratio: 9 / 20;
   margin-bottom: .4rem;
 }
+.notes-article-prose a[href="/images/notes/xiaoshulin-volunteer-teaching/volunteer-hours.jpg"] {
+  display: block;
+  width: min(100%, 15rem);
+  margin-inline: auto;
+  font-size: .875rem;
+  text-align: center;
+}
+.notes-article-prose a[href="/images/notes/xiaoshulin-volunteer-teaching/volunteer-hours.jpg"] > img {
+  margin-bottom: .4rem;
+}
 .notes-article-prose hr { border: 0; border-top: 1px solid var(--notes-rule); margin-block: 2rem; }
 .notes-article-prose code { font-family: ui-monospace, Consolas, monospace; font-size: .86em; }
 .notes-article-prose :not(pre) > code { padding: .12em .28em; background: #eee7dc; }

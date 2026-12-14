@@ -19,6 +19,6 @@ draft: false
 
 我也在马拉松爱好者协会当过干事。小树林的纳新、马协的“百团大绽”这类活动，参加了也能记志愿时长。单项有六个小时的，也有十个小时的，参加得多了，加起来确实不少。我翻了下志愿服务记录，目前累计是 339 小时，这里面也包括我参加的其他志愿活动。
 
-![志愿服务记录，列有小树林、马协等活动，累计志愿时长为 339 小时](/images/notes/xiaoshulin-volunteer-teaching/volunteer-hours.jpg)
+[![志愿服务记录，列有小树林、马协等活动，累计志愿时长为 339 小时](/images/notes/xiaoshulin-volunteer-teaching/volunteer-hours.jpg)查看原图](/images/notes/xiaoshulin-volunteer-teaching/volunteer-hours.jpg)
 
 几次支教下来，我也认识了几个平时可能碰不到的朋友。大家各有各的事，到了假期就凑在一起备课、跑活动。以后未必还有机会再去支教，不过现在翻到这些照片，我还是会想起那几天和谁一起忙过。
