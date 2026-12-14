@@ -31,6 +31,12 @@
       "date": "2026-12-11",
       "distanceM": 10173,
       "durationS": 3466
+    },
+    {
+      "id": "garmin-be1c072a-41c3-49ed-89be-bc151642c4d8",
+      "date": "2026-12-13",
+      "distanceM": 16407,
+      "durationS": 4705
     }
   ]
 }
